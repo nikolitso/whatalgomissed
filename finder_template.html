@@ -303,9 +303,13 @@
         <span class="option-letter">C</span>
         <div><div class="option-text">Crime and conscience</div><div class="option-sub">Good people, bad choices.</div></div>
       </button>
-      <button class="option" onclick="answer(2,'belonging')">
+      <button class="option" onclick="answer(2,'identity')">
         <span class="option-letter">D</span>
-        <div><div class="option-text">Belonging and exile</div><div class="option-sub">Identity, home and crossing borders.</div></div>
+        <div><div class="option-text">Identity</div><div class="option-sub">Who we are and where we belong.</div></div>
+      </button>
+      <button class="option" onclick="answer(2,'migration')">
+        <span class="option-letter">E</span>
+        <div><div class="option-text">Migration</div><div class="option-sub">Refugees, exile and crossing borders.</div></div>
       </button>
     </div>
   </div>
@@ -419,7 +423,7 @@ function score(film) {
   let s = 0;
   if (film.mood.includes(answers[0])) s += 4;
   if (film.region.includes(answers[1])) s += 5;
-  const themes = answers[2] === 'belonging' ? ['identity', 'migration'] : [answers[2]];
+  const themes = [answers[2]];
   if (themes.some(t => film.theme.includes(t))) s += 3;
   if (film.intensity.includes(answers[3])) s += 3;
   if (film.protagonist.includes(answers[4]) || answers[4]==='any') s += 2;
@@ -437,8 +441,8 @@ function showResults() {
 
   let scored = films.map(f => ({...f, score: score(f)}));
   scored.sort((a,b) => b.score - a.score);
-  // Belonging and exile is a promise: all three films must be about it
-  if (answers[2] === 'belonging') scored = scored.filter(f => f.theme.some(t => t === 'identity' || t === 'migration'));
+  // Identity and Migration are promises: all three films must carry that tag
+  if (answers[2] === 'identity' || answers[2] === 'migration') scored = scored.filter(f => f.theme.includes(answers[2]));
 
   const top = [];
   const usedCountries = new Set();
