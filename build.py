@@ -754,7 +754,8 @@ def build_instagram():
 <section class="section"><div class="wrap">
   {f'<div class="ig-grid">{tiles}</div>' if films else empty}
   <p class="ig-more"><a class="btn" href="/">Explore all {len(FILMS)} films</a>
-  <a class="btn" href="{INSTAGRAM}" rel="me">Follow @whatalgomissed</a></p>
+  <a class="btn" href="{INSTAGRAM}" rel="me">Follow @whatalgomissed</a>
+  <a class="btn" href="{BLUESKY}" rel="me">Follow on Bluesky</a></p>
 </div></section>"""
     write("/ig/", layout("From Instagram", body, "/ig/",
                          "Films posted on Instagram by @whatalgomissed, each linking to the full review and trailer."))
