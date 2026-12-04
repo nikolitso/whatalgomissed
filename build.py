@@ -760,6 +760,30 @@ def build_instagram():
     write("/ig/", layout("From Instagram", body, "/ig/",
                          "Films posted on Instagram by @whatalgomissed, each linking to the full review and trailer."))
 
+def build_bluesky():
+    """/bsky/: films posted on Bluesky, newest first, each linking to its review."""
+    p = os.path.join(ROOT, "content", "bluesky_posted.json")
+    posted = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    by_slug = {f["slug"]: f for f in FILMS}
+    films = [by_slug[s] for s in reversed(posted)
+             if s in by_slug and os.path.exists(os.path.join(ROOT, "assets", "backdrops", s + ".jpg"))]
+    tiles = "".join(
+        f'<a class="ig-tile bsky-tile" href="{f["url"]}"><img src="/assets/backdrops/{f["slug"]}.jpg" '
+        f'alt="{esc(f["title"])} ({f["year"]}), directed by {esc(str(f.get("director") or ""))}" width="1280" height="720" '
+        f'loading="{"eager" if i < 6 else "lazy"}" decoding="async"><span class="ig-cap">{esc(f["title"])} · {f["year"]} →</span></a>'
+        for i, f in enumerate(films))
+    empty = '<p class="ph-sub">The first films are on their way. Meanwhile, start with the <a href="/must-see/">Must See</a> list.</p>'
+    body = page_head("From Bluesky", "Tap a film to read the review",
+                     "Every film posted on Bluesky, newest first, with the full write-up and trailer one tap away.") + f"""
+<section class="section"><div class="wrap">
+  {f'<div class="ig-grid bsky-grid">{tiles}</div>' if films else empty}
+  <p class="ig-more"><a class="btn" href="/">Explore all {len(FILMS)} films</a>
+  <a class="btn" href="{BLUESKY}" rel="me">Follow on Bluesky</a>
+  <a class="btn" href="{INSTAGRAM}" rel="me">Follow on Instagram</a></p>
+</div></section>"""
+    write("/bsky/", layout("From Bluesky", body, "/bsky/",
+                         "Films posted on Bluesky by What Algo Missed, each linking to the full review and trailer."))
+
 def build_all_films():
     lists_opts = "".join(f'<option value="{l["slug"]}">{esc(l["title"])}</option>' for l in LISTS if l["films"])
     c_opts = "".join(f'<option value="{slugify(c)}">{esc(c)} ({len(fs)})</option>' for c, fs in sorted(COUNTRIES.items()))
@@ -885,7 +909,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     build_home(); build_all_films(); build_lists(); build_taxonomies(); build_browse()
-    build_by_year(); build_finder(); build_pages(); build_404(); build_awards(); build_instagram()
+    build_by_year(); build_finder(); build_pages(); build_404(); build_awards(); build_instagram(); build_bluesky()
     for f in FILMS:
         build_film(f)
     for path, content in pages.items():

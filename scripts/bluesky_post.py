@@ -6,8 +6,8 @@ Usage (in the Action):
 Add --dry-run to print instead of posting.
 
 Needs BLUESKY_HANDLE and BLUESKY_APP_PASSWORD (a Bluesky app password, stored as a GitHub secret).
-Films with `share: false` are never posted. Posted films are recorded in content/bluesky_posted.json,
-so nothing is posted twice. The backlog goes Must See first (highest rated), then everything else.
+Films with `share: false` are never posted. Posted films are recorded in content/bluesky_posted.json
+(in posting order, which the site's /bsky/ page uses), so nothing is posted twice. The backlog goes Must See first (highest rated), then everything else.
 """
 import json
 import os
@@ -76,7 +76,8 @@ def already_on_bluesky(handle):
 
 
 def save_state(posted):
-    STATE.write_text(json.dumps(sorted(set(posted)), indent=1) + "\n", encoding="utf-8")
+    """Kept in posting order (oldest first): the /bsky/ page lists films newest first from it."""
+    STATE.write_text(json.dumps(list(dict.fromkeys(posted)), indent=1) + "\n", encoding="utf-8")
 
 
 def film(path):
