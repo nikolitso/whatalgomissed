@@ -768,6 +768,18 @@
       "Hamid Farrokhnejad"
     ]
   },
+  "fjord": {
+    "id": 1401459,
+    "title": "Fjord",
+    "year": "2026",
+    "cast": [
+      "Sebastian Stan",
+      "Renate Reinsve",
+      "Lisa Carlehed"
+    ],
+    "backdrop": "/assets/backdrops/fjord.jpg",
+    "poster": "/assets/posters/fjord.jpg"
+  },
   "force-majeure": {
     "id": 265189,
     "title": "Force Majeure",

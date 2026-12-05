@@ -4434,5 +4434,38 @@
   "protagonist": [
    "man"
   ]
+ },
+ {
+  "film": "fjord",
+  "mood": [
+   "tense",
+   "political"
+  ],
+  "region": [
+   "north"
+  ],
+  "theme": [
+   "family",
+   "society"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "hard"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "ensemble",
+   "any"
+  ],
+  "recognition": [
+   "cannes",
+   "any"
+  ]
  }
 ]
