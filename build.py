@@ -750,7 +750,8 @@ def build_instagram():
         for i, f in enumerate(films))
     empty = '<p class="ph-sub">The first films are on their way. Meanwhile, start with the <a href="/must-see/">Must See</a> list.</p>'
     body = page_head("From Instagram", "Tap a film to read the review",
-                     "Every film posted on @whatalgomissed, newest first, with the full write-up and trailer one tap away.") + f"""
+                     "Every film posted on @whatalgomissed, newest first, with the full write-up and trailer one tap away.",
+                     extra=f'<p class="ph-follow"><a class="btn btn-gold" href="{INSTAGRAM}" rel="me">Follow on Instagram</a></p>') + f"""
 <section class="section"><div class="wrap">
   {f'<div class="ig-grid">{tiles}</div>' if films else empty}
   <p class="ig-more"><a class="btn" href="/">Explore all {len(FILMS)} films</a>
