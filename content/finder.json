@@ -4467,5 +4467,35 @@
    "cannes",
    "any"
   ]
+ },
+ {
+  "film": "what-lies-between-us",
+  "mood": [
+   "tense",
+   "devastating"
+  ],
+  "region": [
+   "north"
+  ],
+  "theme": [
+   "family",
+   "society",
+   "crime"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "hard"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "woman",
+   "any"
+  ]
  }
 ]
