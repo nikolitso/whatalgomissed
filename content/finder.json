@@ -4526,5 +4526,39 @@
    "man",
    "any"
   ]
+ },
+ {
+  "film": "loveless",
+  "mood": [
+   "devastating",
+   "tense"
+  ],
+  "region": [
+   "world"
+  ],
+  "theme": [
+   "family",
+   "society"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "hard"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "ensemble",
+   "any"
+  ],
+  "recognition": [
+   "cannes",
+   "oscar",
+   "any"
+  ]
  }
 ]

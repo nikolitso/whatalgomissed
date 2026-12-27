@@ -1116,6 +1116,18 @@
       "Molly Egelind"
     ]
   },
+  "loveless": {
+    "id": 429174,
+    "title": "Loveless",
+    "year": "2017",
+    "cast": [
+      "Maryana Spivak",
+      "Alexei Rozin",
+      "Matvey Novikov"
+    ],
+    "backdrop": "/assets/backdrops/loveless.jpg",
+    "poster": "/assets/posters/loveless.jpg"
+  },
   "manslaughter": {
     "id": 15840,
     "title": "Manslaughter",
