@@ -4497,5 +4497,34 @@
    "woman",
    "any"
   ]
+ },
+ {
+  "film": "digger",
+  "mood": [
+   "tense",
+   "political"
+  ],
+  "region": [
+   "south"
+  ],
+  "theme": [
+   "family",
+   "society"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "medium"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "man",
+   "any"
+  ]
  }
 ]

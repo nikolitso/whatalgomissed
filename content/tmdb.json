@@ -660,6 +660,18 @@
       "Elio Germano"
     ]
   },
+  "digger": {
+    "id": 656272,
+    "title": "Digger",
+    "year": "2021",
+    "cast": [
+      "Vangelis Mourikis",
+      "Argyris Pandazaras",
+      "Sofia Kokkali"
+    ],
+    "backdrop": "/assets/backdrops/digger.jpg",
+    "poster": "/assets/posters/digger.jpg"
+  },
   "dive": {
     "id": 1037603,
     "title": "DIVE",
