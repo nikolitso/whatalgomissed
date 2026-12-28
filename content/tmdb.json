@@ -398,13 +398,14 @@
     "id": 1239478,
     "title": "Beginnings",
     "year": "2025",
-    "backdrop": "/assets/backdrops/beginnings.jpg",
-    "poster": "/assets/posters/beginnings.jpg",
     "cast": [
       "Trine Dyrholm",
       "David Dencik",
       "Johanne Louise Schmidt"
-    ]
+    ],
+    "backdrop": "/assets/backdrops/beginnings.jpg",
+    "poster": "/assets/posters/beginnings.jpg",
+    "pin": "/4Ki6viK4DsfKTubT6GazkMUJG5p.jpg"
   },
   "behind-the-haystacks": {
     "id": 1030564,

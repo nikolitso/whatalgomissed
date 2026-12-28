@@ -452,6 +452,17 @@ def build_home():
   </div>
 </a>""" for l in LISTS if l["films"])
     recent = by_added(FILMS)[:8]
+    art = next(iter(load_articles()), None)
+    promo = f"""<section class="section section-dark art-promo">
+  <div class="wrap finder-promo">
+    <div>
+      <div class="kicker">{esc(art.get('kicker') or 'Article')}</div>
+      <h2>{esc(art['title'])}</h2>
+      <p>{esc(art.get('subtitle') or '')}</p>
+    </div>
+    <a class="btn btn-gold" href="{art['url']}">Read the list</a>
+  </div>
+</section>""" if art else ""
     body = f"""<section class="hero">
   {hero_bg}
   <div class="hero-shade"></div>
@@ -465,6 +476,7 @@ def build_home():
   </div>
 </section>
 
+{promo}
 <section class="section">
   <div class="wrap">
     <div class="sec-head"><h2>The Lists</h2><a href="/lists/">All lists →</a></div>
@@ -899,6 +911,61 @@ def site_faq():
     found = re.findall(r"^###\s+(.+?)\s*\n(.*?)(?=^#{2,3}\s|\Z)", p["body"].replace("\r\n", "\n"), re.M | re.S)
     return [(q.strip(), a.strip()) for q, a in found if a.strip()]
 
+# ── articles (content/articles/*.md) ──
+# A "## film: slug" heading becomes a ranked film entry; the films count down to number 1.
+# Drafts (draft: true) are only built when the DRAFTS environment variable is set.
+def load_articles():
+    arts = [a for a in load_dir("content/articles") if a.get("title") and (a.get("draft") is not True or os.environ.get("DRAFTS"))]
+    by_slug = {f["slug"]: f for f in FILMS}
+    for a in arts:
+        a["url"] = f"/{a['_slug']}/"
+        a["blocks"] = []  # (film or None, text)
+        for i, part in enumerate(re.split(r"^## film:", a["body"].replace("\r\n", "\n"), flags=re.M)):
+            if i == 0:
+                a["blocks"].append((None, part.strip())); continue
+            slug, _, text = part.partition("\n")
+            m = re.search(r"^## ", text, re.M)  # an ordinary heading ends the film entry
+            a["blocks"].append((by_slug[slug.strip()], (text[:m.start()] if m else text).strip()))
+            if m:
+                a["blocks"].append((None, text[m.start():].strip()))
+        a["films"] = [f for f, _ in a["blocks"] if f]
+        cover = by_slug.get(str(a.get("cover") or "").strip()) or a["films"][-1]
+        a["img"], a["img_fb"] = cover["img"], cover["img_fb"]
+    return sorted(arts, key=lambda a: str(a.get("date") or ""), reverse=True)
+
+def build_articles():
+    for a in load_articles():
+        n, out = len(a["films"]), []
+        for f, text in a["blocks"]:
+            if not f:
+                out.append(f'<div class="wrap narrow prose art-text">{md(text)}</div>'); continue
+            trailer = f'<a href="https://www.youtube.com/watch?v={f["yt"]}" target="_blank" rel="noopener">▶ Trailer</a>' if f["yt"] else ""
+            out.append(f"""<section class="wrap art-film" id="n{n}">
+  <a class="art-img" href="{f['url']}" tabindex="-1" aria-hidden="true">{img_tag(f['img'], f['img_fb'], '')}</a>
+  <div class="art-body">
+    <div class="art-head"><span class="art-n">{n}</span><div>
+      <h2><a href="{f['url']}">{esc(f['title'])}</a></h2>
+      <div class="card-meta">{esc(f.get('director') or '')} · {esc(f['country'])} · {f['year']}</div>
+      <span class="stars">{stars(f['rating'])}</span></div></div>
+    <div class="prose">{md(text)}</div>
+    <p class="art-links"><a href="{f['url']}">Read the review</a>{trailer}</p>
+  </div>
+</section>""")
+            n -= 1
+        body = f"""<article>{page_head(a.get("kicker") or "Article", esc(a["title"]), a.get("subtitle") or "")}
+<div class="article">{"".join(out)}
+<div class="wrap narrow art-end"><a class="btn btn-gold" href="/must-see/">All my Must See films</a></div></div></article>"""
+        img = SITE_URL + a["img"] if a["img"].startswith("/") else a["img_fb"]
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "image": img,
+               "datePublished": str(a.get("date") or ""), "url": SITE_URL + a["url"], "inLanguage": "en",
+               "author": {"@type": "Person", "name": "Antonis Nikolitsopoulos", "url": SITE_URL + "/about/"},
+               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"}},
+              {"@context": "https://schema.org", "@type": "ItemList", "name": a["title"], "itemListOrder": "https://schema.org/ItemListOrderAscending",
+               "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE_URL + f["url"], "name": f["title"]}
+                                   for i, f in enumerate(reversed(a["films"]))]}]
+        extra = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+        write(a["url"], layout(a["title"], body, a["url"], a.get("description") or "", img, extra))
+
 def build_404():
     body = page_head("404", "This reel is missing", "The page you were looking for isn't here.") + \
         '<section class="section"><div class="wrap"><p><a class="btn btn-gold" href="/films/">Browse all films</a></p></div></section>'
@@ -911,7 +978,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     build_home(); build_all_films(); build_lists(); build_taxonomies(); build_browse()
-    build_by_year(); build_finder(); build_pages(); build_404(); build_awards(); build_instagram(); build_bluesky()
+    build_by_year(); build_finder(); build_pages(); build_articles(); build_404(); build_awards(); build_instagram(); build_bluesky()
     for f in FILMS:
         build_film(f)
     for path, content in pages.items():
@@ -944,6 +1011,7 @@ def main():
              f"- [Film Finder]({SITE_URL}/finder/): six questions that recommend three films",
              f"- [By year]({SITE_URL}/by-year/): films by release year",
              f"- [About]({SITE_URL}/about/): who writes the site and why",
+             *[f"- [{a['title']}]({SITE_URL}{a['url']}): {a.get('description') or ''}" for a in load_articles()],
              "", "## Contact", "- contact@whatalgomissed.com",
              "", "## Films"]
     llms += [f"- [{f['title']} ({f['year']})]({SITE_URL}{f['url']}): {f.get('director') or ''}, {f['country']}. "
