@@ -4,9 +4,20 @@ kicker: "Best of 2026"
 subtitle: "Ten films, ranked. One Palme d'Or, one Greek film and three from Denmark."
 description: "My ten favourite films of 2026, ranked: Fjord, Left-Handed Girl, Patty Is a Very Girly Name, Beginnings, What Lies Between Us and more world cinema worth the search."
 cover: fjord
+slides:
+  - "father | A father, a hot summer morning, and what comes after."
+  - "unraveled | She married her old coach. Then a book comes out."
+  - "calle-malaga | Her daughter wants to sell the house. She decides to stay."
+  - "swell | A captain who hasn't been home for 12 years."
+  - "queen-at-sea | When does love become harm? A film that never tells you what to think. | 1"
+  - "what-lies-between-us | Three mothers, three sons, and one night nobody wants to talk about."
+  - "beginnings | They were getting divorced. Then she had a stroke, and he stayed."
+  - "patty-is-a-very-girly-name | A teenage judo athlete, her coach, and an Olympic dream nobody believes in."
+  - "left-handed-girl | She's told her left hand belongs to the devil. So she lets it steal."
+  - "fjord | A devout family, a small village, and a question I'm still arguing with."
 date: 2026-12-28
 ---
-These are my ten favourite films of the year, counted down to number one. Half of them are from 2026, and half are 2025 films that were still opening in cinemas around the world this year. I haven't seen everything, and this is not a list of the most important films of the year. It is a list of the ones I would tell a friend to watch.
+These are my ten favourite films of the year, counted down to number one. This is not a list of the most important films of the year. It is a list of the ones I would tell a friend to watch.
 
 Looking at them together, I noticed something. Nine of the ten are about a family, and in almost every one there is something that nobody at home wants to say out loud. It was a year of secrets, and of very good actors keeping them.
 
