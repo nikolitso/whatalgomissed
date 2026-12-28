@@ -1696,6 +1696,18 @@
       "Sebastián Estevanez"
     ]
   },
+  "swell": {
+    "id": 1739805,
+    "title": "Swell",
+    "year": "2026",
+    "cast": [
+      "Vangelis Mourikis",
+      "Maria Kavoyianni",
+      "Karyofyllia Karabeti"
+    ],
+    "backdrop": "/assets/backdrops/swell.jpg",
+    "poster": "/assets/posters/swell.jpg"
+  },
   "talk-to-her": {
     "id": 64,
     "title": "Talk to Her",

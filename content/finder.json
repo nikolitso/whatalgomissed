@@ -4560,5 +4560,34 @@
    "oscar",
    "any"
   ]
+ },
+ {
+  "film": "swell",
+  "mood": [
+   "warm",
+   "devastating"
+  ],
+  "region": [
+   "south"
+  ],
+  "theme": [
+   "family",
+   "identity"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "medium"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "man",
+   "any"
+  ]
  }
 ]
