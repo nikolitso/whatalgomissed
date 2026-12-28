@@ -8,7 +8,7 @@ actors:
   - "Maria Kavoyianni"
   - "Karyofyllia Karabeti"
 country: "Greece"
-rating: 4
+rating: 3.5
 lists:
   - "Greece"
 x_post: "A Greek captain hasn't set foot at home for 12 years. Then his wife comes aboard and finds out what he has been hiding. Vangelis Mourikis is wonderful in a sad, beautiful film about the sea."

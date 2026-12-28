@@ -1,7 +1,7 @@
 ---
 title: "The best films of 2026 the algorithm missed"
 kicker: "Best of 2026"
-subtitle: "Ten films, ranked. One Palme d'Or, two Greek films and three from Denmark."
+subtitle: "Ten films, ranked. One Palme d'Or, one Greek film and three from Denmark."
 description: "My ten favourite films of 2026, ranked: Fjord, Left-Handed Girl, Patty Is a Very Girly Name, Beginnings, What Lies Between Us and more world cinema worth the search."
 cover: fjord
 date: 2026-12-28
@@ -19,8 +19,8 @@ A former swimming champion is married to the man who once coached her. Then a bo
 ## film: calle-malaga
 A Spanish widow in Tangier finds out that her daughter wants to sell the family house, and she simply decides to stay. Carmen Maura is funny, stubborn and magnificent. This is the sunny one on the list, and you will need it.
 
-## film: swell
-A captain who hasn't been home for 12 years, a wife who comes to find him, and a love he left behind on land. Vangelis Mourikis hardly needs words. Quiet, melancholic and very moving.
+## film: things-we-dont-say
+Two Roman couples and a watchful thirteen-year-old girl go to Tangier to find some spark again, and they bring all their silences with them. Gabriele Muccino is quieter than usual here, and more interested in what people choose not to say. The final stretch hits hard.
 
 ## film: queen-at-sea
 A daughter, a mother with dementia, and a stepfather whose love may have become something else. Lance Hammer never tells you what to think, and Tom Courtenay and Anna Calder-Marshall are extraordinary. Tender, honest and very hard to forget.
@@ -43,11 +43,10 @@ A devout Romanian family moves to a small Norwegian village, and then their daug
 ## A few awards of my own
 
 - **Performance of the year:** Sidse Babett Knudsen in [What Lies Between Us](/films/what-lies-between-us/), for making every wrong step feel like something you might do yourself.
-- **The actor who had the best year:** Vangelis Mourikis, who is on this list twice, in [Swell](/films/swell/) and [Patty Is a Very Girly Name](/films/patty-is-a-very-girly-name/).
 - **Couple of the year:** Tom Courtenay and Anna Calder-Marshall in [Queen at Sea](/films/queen-at-sea/).
 - **Discovery of the year:** little Nina Ye in [Left-Handed Girl](/films/left-handed-girl/).
 - **The one I'd most like as a neighbour:** Carmen Maura in [Calle Málaga](/films/calle-malaga/).
 
 ## Also worth your time
 
-[Things We Don't Say](/films/things-we-dont-say/), [The Last Resort](/films/the-last-resort/) and [I Was a Stranger](/films/i-was-a-stranger/).
+[The Last Resort](/films/the-last-resort/) and [I Was a Stranger](/films/i-was-a-stranger/).
