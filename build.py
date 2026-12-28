@@ -931,7 +931,7 @@ def load_articles():
         a["films"] = [f for f, _ in a["blocks"] if f]
         cover = by_slug.get(str(a.get("cover") or "").strip()) or a["films"][-1]
         a["img"], a["img_fb"] = cover["img"], cover["img_fb"]
-    return sorted(arts, key=lambda a: str(a.get("date") or ""), reverse=True)
+    return sorted(arts, key=lambda a: (str(a.get("date") or ""), a["_slug"]), reverse=True)
 
 def build_articles():
     for a in load_articles():
