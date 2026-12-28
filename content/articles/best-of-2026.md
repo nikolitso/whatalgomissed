@@ -11,6 +11,7 @@ slides:
   - "what-lies-between-us | Three mothers, three sons, and one night nobody wants to talk about."
   - "fjord | A devout family, a small village, and a question I'm still arguing with."
 date: 2026-12-28
+post_at: "2026-12-29T17:00:00+00:00"
 ---
 These are my five favourite films of the year, counted down to number one. This is not a list of the most important films of the year. It is a list of the ones I would tell a friend to watch.
 

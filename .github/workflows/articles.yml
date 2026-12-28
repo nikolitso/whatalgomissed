@@ -1,0 +1,54 @@
+name: Post articles (Instagram carousel + Bluesky)
+
+on:
+  schedule:
+    # Posts articles at the `post_at` time in their front matter (17:00 UTC = 19:00 in Greece).
+    # GitHub often starts scheduled runs hours late, so runs begin early in the day and wait for the exact time.
+    # Runs that are too early, or come after the post went out, do nothing.
+    - cron: "17 6-18 29-31 12 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test without publishing, due = post what is due"
+        type: choice
+        options: [check, due]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: articles
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - name: Post
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: "17841433673760498"   # @whatalgomissed (public ID, not a secret)
+          BLUESKY_HANDLE: whatalgomissed.bsky.social
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MODE: ${{ github.event.inputs.mode || 'due' }}
+        run: python -u scripts/article_post.py "$MODE"
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add content/articles_posted.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Articles: record posts [skip ci]"
+            git pull --rebase -q && git push -q
+          fi

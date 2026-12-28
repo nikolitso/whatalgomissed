@@ -760,6 +760,12 @@ def build_instagram():
         f'alt="{esc(f["title"])} ({f["year"]}), directed by {esc(str(f.get("director") or ""))}" width="1080" height="1350" '
         f'loading="{"eager" if i < 6 else "lazy"}" decoding="async"><span class="ig-cap">{esc(f["title"])} →</span></a>'
         for i, f in enumerate(films))
+    # articles with a carousel come first, shown with their cover slide
+    tiles = "".join(
+        f'<a class="ig-tile" href="{a["url"]}"><img src="/assets/instagram/{a["_slug"]}/{a["_slug"]}-01.jpg" '
+        f'alt="{esc(a["title"])}" width="1080" height="1350" loading="eager" decoding="async">'
+        f'<span class="ig-cap">{esc(a.get("kicker") or a["title"])} →</span></a>'
+        for a in load_articles() if os.path.exists(os.path.join(ROOT, "assets", "instagram", a["_slug"], a["_slug"] + "-01.jpg"))) + tiles
     empty = '<p class="ph-sub">The first films are on their way. Meanwhile, start with the <a href="/must-see/">Must See</a> list.</p>'
     body = page_head("From Instagram", "Tap a film to read the review",
                      "Every film posted on @whatalgomissed, newest first, with the full write-up and trailer one tap away.",
@@ -952,9 +958,10 @@ def build_articles():
   </div>
 </section>""")
             n -= 1
+        more = "".join(f' <a class="btn" href="{o["url"]}">{esc(o.get("kicker") or o["title"])}</a>' for o in load_articles() if o["url"] != a["url"])
         body = f"""<article>{page_head(a.get("kicker") or "Article", esc(a["title"]), a.get("subtitle") or "")}
 <div class="article">{"".join(out)}
-<div class="wrap narrow art-end"><a class="btn btn-gold" href="/must-see/">All my Must See films</a></div></div></article>"""
+<div class="wrap narrow art-end"><a class="btn btn-gold" href="/must-see/">All my Must See films</a>{more}</div></div></article>"""
         img = SITE_URL + a["img"] if a["img"].startswith("/") else a["img_fb"]
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "image": img,
                "datePublished": str(a.get("date") or ""), "url": SITE_URL + a["url"], "inLanguage": "en",
