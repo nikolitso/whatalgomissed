@@ -95,8 +95,21 @@ def publish_images(slugs):
             raise SystemExit(f"{url} never went live; not posting")
 
 
+def create_container(user_id, slug, caption):
+    # Instagram sometimes can't fetch an image that went live seconds ago (error 2207052,
+    # "media could not be fetched"): the site's CDN hasn't reached every edge yet. Wait and retry.
+    for attempt in range(6):
+        try:
+            return call(f"{user_id}/media", {"image_url": PUBLIC + slug + ".jpg", "caption": caption}, post=True)["id"]
+        except SystemExit as e:
+            if "2207052" not in str(e) or attempt == 5:
+                raise
+            print(f"{slug}: Instagram could not fetch the image yet; retrying in 60s")
+            time.sleep(60)
+
+
 def post_one(user_id, slug, caption):
-    container = call(f"{user_id}/media", {"image_url": PUBLIC + slug + ".jpg", "caption": caption}, post=True)["id"]
+    container = create_container(user_id, slug, caption)
     for _ in range(30):  # Instagram processes the image before it can be published
         status = call(container, {"fields": "status_code"}).get("status_code")
         if status == "FINISHED":
