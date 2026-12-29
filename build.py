@@ -302,7 +302,7 @@ MUST_SEE = by_rating([f for f in FILMS if f["must_see"]])
 
 # ───────────────────────── templates ─────────────────────────
 
-NAV = [("Films", "/films/"), ("Lists", "/lists/"), ("Browse", "/browse/"),
+NAV = [("Films", "/films/"), ("Lists", "/lists/"), ("Best Of", "/best-of/"), ("Browse", "/browse/"),
        ("Film Finder", "/finder/"), ("By Year", "/by-year/"), ("Awards", "/awards/"), ("About", "/about/")]
 
 def layout(title, body, path, desc="", image=None, extra_head="", dark_hero=False):
@@ -460,7 +460,8 @@ def build_home():
       <h2>{esc(art['title'])}</h2>
       <p>{esc(art.get('subtitle') or '')}</p>
     </div>
-    <a class="btn btn-gold" href="{art['url']}">Read the list</a>
+    <div class="promo-btns"><a class="btn btn-gold" href="{art['url']}">Read the list</a>
+    <a class="btn btn-ghost" href="/best-of/">All years</a></div>
   </div>
 </section>""" if art else ""
     body = f"""<section class="hero">
@@ -919,6 +920,7 @@ def site_faq():
 
 # ── articles (content/articles/*.md) ──
 # A "## film: slug" heading becomes a ranked film entry; the films count down to number 1.
+# `archive: true` marks a list for an earlier year: it never takes the homepage banner.
 # Drafts (draft: true) are only built when the DRAFTS environment variable is set.
 def load_articles():
     arts = [a for a in load_dir("content/articles") if a.get("title") and (a.get("draft") is not True or os.environ.get("DRAFTS"))]
@@ -937,9 +939,26 @@ def load_articles():
         a["films"] = [f for f, _ in a["blocks"] if f]
         cover = by_slug.get(str(a.get("cover") or "").strip()) or a["films"][-1]
         a["img"], a["img_fb"] = cover["img"], cover["img_fb"]
-    return sorted(arts, key=lambda a: (str(a.get("date") or ""), a["_slug"]), reverse=True)
+    return sorted(arts, key=lambda a: (not a.get("archive"), str(a.get("date") or ""), a["_slug"]), reverse=True)
+
+def best_of_years():
+    """The yearly lists (best-of-2026, best-of-2025, ...), newest year first."""
+    return sorted((a for a in load_articles() if re.fullmatch(r"best-of-\d{4}", a["_slug"])), key=lambda a: a["_slug"], reverse=True)
+
+def build_best_of():
+    years = best_of_years()
+    cards = "\n".join(f"""<a class="list-card" href="{a['url']}">
+  <div class="list-img">{img_tag(a['img'], a['img_fb'], '')}</div>
+  <div class="list-body"><div class="list-n">Top {len(a['films'])}</div><h3>{a['_slug'][-4:]}</h3><p>{esc(re.sub(r'^Five films, ranked[.] ', '', a.get('subtitle') or ''))}</p></div>
+</a>""" for a in years)
+    body = page_head("Year by year", "Best Of", "My five favourite films of every year, counted down to number one.") + \
+        f'<section class="section"><div class="wrap"><div class="list-grid">{cards}</div></div></section>'
+    write("/best-of/", layout("Best Of: the best films of every year", body, "/best-of/",
+                              f"The best world cinema of every year from {years[-1]['_slug'][-4:]} to {years[0]['_slug'][-4:]}: five favourites a year, ranked, with a review and a trailer for each."))
 
 def build_articles():
+    if best_of_years():
+        build_best_of()
     for a in load_articles():
         n, out = len(a["films"]), []
         for f, text in a["blocks"]:
@@ -958,7 +977,11 @@ def build_articles():
   </div>
 </section>""")
             n -= 1
-        more = "".join(f' <a class="btn" href="{o["url"]}">{esc(o.get("kicker") or o["title"])}</a>' for o in load_articles() if o["url"] != a["url"])
+        years = best_of_years()
+        i = next((i for i, o in enumerate(years) if o["url"] == a["url"]), None)
+        near = [] if i is None else years[max(i - 1, 0):i] + years[i + 1:i + 2]  # the year after and the year before
+        more = "".join(f' <a class="btn" href="{o["url"]}">{esc(o.get("kicker") or o["title"])}</a>' for o in near)
+        more += ' <a class="btn" href="/best-of/">All years</a>' if years else ""
         body = f"""<article>{page_head(a.get("kicker") or "Article", esc(a["title"]), a.get("subtitle") or "")}
 <div class="article">{"".join(out)}
 <div class="wrap narrow art-end"><a class="btn btn-gold" href="/must-see/">All my Must See films</a>{more}</div></div></article>"""
@@ -1016,6 +1039,7 @@ def main():
              f"- [Must See]({SITE_URL}/must-see/): the highest-rated films",
              f"- [Awards]({SITE_URL}/awards/): films that won at Cannes, Berlin, Venice, Thessaloniki, the Oscars and more",
              f"- [Film Finder]({SITE_URL}/finder/): six questions that recommend three films",
+             f"- [Best Of]({SITE_URL}/best-of/): five favourite films of every year, ranked",
              f"- [By year]({SITE_URL}/by-year/): films by release year",
              f"- [About]({SITE_URL}/about/): who writes the site and why",
              *[f"- [{a['title']}]({SITE_URL}{a['url']}): {a.get('description') or ''}" for a in load_articles()],

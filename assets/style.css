@@ -325,6 +325,8 @@ img.own,.card:hover .card-img img.own,.list-card:hover .list-img img.own,.still 
 .nav-ig span{display:none}
 @media (max-width:900px){.nav-ig span{display:inline}}
 
+.promo-btns{display:flex;flex-wrap:wrap;gap:12px}
+
 /* articles */
 .article{padding:56px 0 80px}
 .art-text{font-size:20px}
