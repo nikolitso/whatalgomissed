@@ -4589,5 +4589,37 @@
    "man",
    "any"
   ]
+ },
+ {
+  "film": "adult-supervision",
+  "mood": [
+   "tense"
+  ],
+  "region": [
+   "north"
+  ],
+  "theme": [
+   "family",
+   "society"
+  ],
+  "era": [
+   "recent",
+   "any"
+  ],
+  "intensity": [
+   "medium"
+  ],
+  "pace": [
+   "slow",
+   "any"
+  ],
+  "protagonist": [
+   "ensemble",
+   "any"
+  ],
+  "recognition": [
+   "oscar",
+   "any"
+  ]
  }
 ]

@@ -178,6 +178,18 @@
     "backdrop": "/assets/backdrops/adam.jpg",
     "poster": "/assets/posters/adam.jpg"
   },
+  "adult-supervision": {
+    "id": 1461432,
+    "title": "Adult Supervision",
+    "year": "2026",
+    "cast": [
+      "Gustaf Skarsgård",
+      "Fares Fares",
+      "Linus Wahlgren"
+    ],
+    "backdrop": "/assets/backdrops/adult-supervision.jpg",
+    "poster": "/assets/posters/adult-supervision.jpg"
+  },
   "after-love": {
     "id": 714011,
     "title": "After Love",
