@@ -1249,6 +1249,19 @@
       "Angela Finocchiaro"
     ]
   },
+  "my-favourite-cake": {
+    "id": 1234591,
+    "title": "My Favourite Cake",
+    "year": "2024",
+    "cast": [
+      "Lily Farhadpour",
+      "Esmaeel Mehrabi",
+      "Mansoureh Ilkhani"
+    ],
+    "backdrop": "/assets/backdrops/my-favourite-cake.jpg",
+    "poster": "/assets/posters/my-favourite-cake.jpg",
+    "pin": "/4skj9PIefmZxTFiJXvxf7uNAYWf.jpg"
+  },
   "nine-queens": {
     "id": 18079,
     "title": "Nine Queens",
